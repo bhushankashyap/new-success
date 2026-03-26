@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibes - Feel the Rhythm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Grid Setup */
+        .songs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; padding: 20px 0; }
+        
+        .icon-box {
+            display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.07);
+            padding: 8px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-right: 20px; transition: 0.3s;
+        }
+
+        /* User Profile & Auth */
+        .auth-group { display: flex; align-items: center; gap: 15px; }
+        .logout-btn {
+            background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d;
+            padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 0.8rem;
+            font-weight: bold; transition: 0.3s; display: none;
+        }
+        .logout-btn:hover { background: #ff4d4d; color: white; }
+
+        .user-profile {
+            display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px; border-radius: 30px; border: 1px solid rgba(0, 230, 118, 0.3);
+        }
+        .user-circle {
+            width: 35px; height: 35px; background: #00E676; color: black;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-weight: bold; font-size: 1.2rem;
+        }
+        #userNameDisplay { color: white; font-weight: 400; font-size: 0.9rem; text-transform: capitalize; }
+
+        /* PLAYER ICONS VISIBILITY FIX */
+        .player { display: flex; align-items: center; gap: 25px; }
+        .player i {
+            color: white !important;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .player i:hover { color: #00E676 !important; transform: scale(1.1); }
+        #play { font-size: 2.5rem; }
+
+        /* STYLISH FAVORITES HEADER */
+        .favorites-header {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00E676;
+            background: linear-gradient(90deg, rgba(0, 230, 118, 0.15) 0%, rgba(0, 230, 118, 0) 100%);
+            border-radius: 4px;
+        }
+        .favorites-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+        .favorites-header p {
+            margin: 4px 0 0 0;
+            font-size: 0.7rem;
+            color: #b3b3b3;
+            font-weight: 400;
+        }
+
+        /* Sidebar Playlist */
+        .mini-playlist { margin-top: 10px; max-height: 350px; overflow-y: auto; padding-right: 5px; }
+        .mini-song-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; 
+            background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px; 
+            margin-bottom: 8px; transition: 0.2s;
+        }
+        .mini-song-card img { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; }
+        
+        .mini-play-btn {
+            background: #00E676; color: black; border: none; width: 32px; height: 32px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 0.8rem; transition: 0.3s;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="left-half">
+            <div class="icon-box">
+                <div class="dragon-logo" style="color: #00E676; font-size: 1.4rem;"><i class="fa-solid fa-dragon"></i></div>
+                <div class="home-icon" style="font-size: 1.1rem; color: white; cursor: pointer;" onclick="location.reload()"><i class="fa-solid fa-house"></i></div>
+            </div>
+            <div><h2>VIBES</h2></div>
+            
+            <div class="search-bar" style="width: 650px;">
+                <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <input type="text" id="searchInput" class="input-box" placeholder="Search songs..." style="width: 100%;" onkeyup="filterSongs()">
+            </div>
+        </div>
+
+        <div class="right-half">
+            <div class="right-half-p1">
+                <p class="nav-text">Premium</p>
+                <p class="nav-text" onclick="window.location.href='about.html'">About Us</p>
+                <p class="nav-text" onclick="window.location.href='support.html'">Support</p>
+                <p class="nav-text" onclick="window.location.href='install.html'">install app</p>
+            </div>
+            <div class="right-half-p2">
+                <div class="auth-group">
+                    <button class="logout-btn" id="logoutBtn" onclick="logoutUser()">Logout</button>
+                    <div class="user-profile" id="profileSection">
+                        <div class="user-circle"><i class="fa-solid fa-user" style="font-size: 0.9rem;"></i></div>
+                        <span id="userNameDisplay">Guest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="main-left-part">
+            <div class="library">
+                <p>Your Library</p>
+                <div><a href="playlist.html" style="color: inherit;"><i class="fa-solid fa-plus"></i></a></div>
+            </div>
+
+            <div class="box-container">
+                <div class="favorites-header">
+                    <h3>Your Favorites</h3>
+                    <p>All your favorite songs in one place</p>
+                </div>
+                <div class="mini-playlist" id="sidePlaylist"></div>
+            </div>
+        </div>
+
+        <div class="main-right-part">
+            <div class="music-section">
+                <h2>Popular Songs</h2>
+                <div class="songs" id="songsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="player-bar">
+        <div class="now-bar">
+            <img src="Images/default.jpg" id="masterImg">
+            <div>
+                <div id="masterTitle">No song selected</div>
+                <div id="masterArtist" style="font-size: 0.8rem; color: #888;">Select a song</div>
+            </div>
+        </div>
+        <div class="music-controller">
+            <div class="player">
+                <i id="backward" class="fa-solid fa-backward-step"></i>
+                <i id="play" class="fa-solid fa-circle-play"></i>
+                <i id="forward" class="fa-solid fa-forward-step"></i>
+            </div>
+            <div class="progress-box"><input type="range" id="progressBar" value="0"></div>
+        </div>
+        <div style="width: 200px;"></div> 
+    </div>
+
+    <script>
+        let sidebarAudio = new Audio();
+        let sidebarPlayingIndex = -1;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const storedUser = localStorage.getItem('username');
+            const nameDisplay = document.getElementById('userNameDisplay');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if (storedUser && storedUser !== "undefined" && storedUser !== "null") {
+                nameDisplay.innerText = `Hello ${storedUser}`;
+                logoutBtn.style.display = 'block';
+            } else {
+                nameDisplay.innerText = "Guest";
+                logoutBtn.style.display = 'none';
+            }
+            loadSidePlaylist();
+        });
+
+        function loadSidePlaylist() {
+            const sideContainer = document.getElementById('sidePlaylist');
+            let currentPlaylist = JSON.parse(localStorage.getItem('myVibesPlaylist')) || [];
+            
+            if (currentPlaylist.length === 0) {
+                sideContainer.innerHTML = '<p style="color:#555; font-size:0.8rem; padding:10px;">Your favorites will appear here.</p>';
+                return;
+            }
+
+            sideContainer.innerHTML = '';
+            currentPlaylist.forEach((song, index) => {
+                sideContainer.innerHTML += `
+                    <div class="mini-song-card">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${song.image_path}" onerror="this.src='Images/default.jpg'">
+                            <div style="font-size:0.75rem;">
+                                <div style="font-weight:bold;">${song.title}</div>
+                                <div style="color:#888;">${song.artist}</div>
+                            </div>
+                        </div>
+                        <button class="mini-play-btn" onclick="toggleSidebarSong(${index}, this)">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>`;
+            });
+        }
+
+        function toggleSidebarSong(index, btn) {
+            let currentPlaylist = JSON.parse(localStorage.getItem('myVibesPlaylist')) || [];
+            const icon = btn.querySelector('i');
+            const song = currentPlaylist[index];
+
+            if (window.audio && !window.audio.paused) {
+                window.audio.pause();
+                document.getElementById('play').classList.replace('fa-circle-pause', 'fa-circle-play');
+            }
+
+            if (sidebarPlayingIndex === index) {
+                if (sidebarAudio.paused) {
+                    sidebarAudio.play();
+                    icon.classList.replace('fa-play', 'fa-pause');
+                } else {
+                    sidebarAudio.pause();
+                    icon.classList.replace('fa-pause', 'fa-play');
+                }
+            } else {
+                document.querySelectorAll('.mini-play-btn i').forEach(i => i.classList.replace('fa-pause', 'fa-play'));
+                sidebarPlayingIndex = index;
+                sidebarAudio.src = song.file_path;
+                document.getElementById('masterImg').src = song.image_path;
+                document.getElementById('masterTitle').innerText = song.title;
+                document.getElementById('masterArtist').innerText = song.artist;
+                sidebarAudio.play();
+                icon.classList.replace('fa-play', 'fa-pause');
+            }
+
+            sidebarAudio.onended = () => { icon.classList.replace('fa-pause', 'fa-play'); };
+        }
+
+        function filterSongs() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementById('songsContainer').children;
+            for (let card of cards) {
+                card.style.display = card.innerText.toLowerCase().includes(input) ? "" : "none";
+            }
+        }
+
+        function logoutUser() {
+            if(confirm("Logout?")) { 
+                localStorage.removeItem('username'); 
+                window.location.href = 'auth.html'; 
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

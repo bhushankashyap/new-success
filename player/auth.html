@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibes - Join the Rhythm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #090909;
+            --card-glass: rgba(18, 18, 18, 0.6);
+            --neon-accent: #00E676;
+            --text-main: #FFFFFF;
+            --text-muted: #A0A0A0;
+            --input-border: rgba(0, 230, 118, 0.2);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark) 100%);
+            background-size: 200% 200%;
+            animation: gradientAnimation 10s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .auth-container {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .auth-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .logo h1 {
+            color: var(--neon-accent);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+        }
+        
+        .logo p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--input-border);
+            border-radius: 30px;
+            color: white;
+            box-sizing: border-box;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            border-color: var(--neon-accent);
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--neon-accent);
+            border: none;
+            border-radius: 30px;
+            color: var(--bg-dark);
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 230, 118, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.04);
+            background: #1ed760;
+            box-shadow: 0 8px 20px rgba(0, 230, 118, 0.6);
+        }
+
+        .toggle-text {
+            margin-top: 25px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .toggle-text span {
+            color: var(--neon-accent);
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        .toggle-text span:hover {
+            color: #1ed760;
+            text-decoration: underline;
+        }
+
+        .hidden { display: none; }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="logo">
+            <h1>VIBES</h1>
+            <p>Your Music, Your Soul</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPass" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Log In</button>
+            <p class="toggle-text">New to Vibes? <span onclick="toggleForm()">Sign Up</span></p>
+        </form>
+
+        <form id="signupForm" class="hidden">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="signupUser" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="signupPass" placeholder="Create Password" required>
+            </div>
+            <button type="submit" class="btn">Create Account</button>
+            <p class="toggle-text">Already have an account? <span onclick="toggleForm()">Login</span></p>
+        </form>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const API_URL = 'http://localhost:5000';
+
+        function toggleForm() {
+            loginForm.classList.toggle('hidden');
+            signupForm.classList.toggle('hidden');
+        }
+
+        // --- HANDLE SIGNUP ---
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userData = {
+                username: document.getElementById('signupUser').value,
+                email: document.getElementById('signupEmail').value,
+                password: document.getElementById('signupPass').value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await res.json();
+                if(res.ok) {
+                    alert("Account Created Successfully! Now Login.");
+                    toggleForm();
+                } else {
+                    alert(data.error || "Signup failed. Try another email.");
+                }
+            } catch (err) {
+                alert("Server is offline! Please start XAMPP and Node.js.");
+            }
+        });
+
+        // --- HANDLE LOGIN ---
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const loginData = {
+                email: document.getElementById('loginEmail').value,
+                password: document.getElementById('loginPass').value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(loginData)
+                });
+
+                const data = await res.json();
+                if(res.ok) {
+                    localStorage.setItem('token', 'active');
+                    localStorage.setItem('username', data.username); // Fix: Key must match server response
+                    window.location.href = 'index.html'; 
+                } else {
+                    alert(data.message || "Invalid Email or Password");
+                }
+            } catch (err) {
+                alert("Connection Error: Server is not responding.");
+            }
+        });
+    </script>
+</body>
+</html>
